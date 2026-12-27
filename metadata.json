@@ -1,0 +1,6 @@
+{
+  "name": "Celena AI",
+  "description": "Assistant IA exécutif par High Society avec chat multimodal Gemini, mémoire persistante, bibliothèque, mode vocal et planification Autopilot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

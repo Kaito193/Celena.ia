@@ -1,0 +1,1030 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CELENA AI — BY HIGH SOCIETY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #000000;
+      --drawer: #121212;
+      --surface: #1c1c1e;
+      --surface-2: #262629;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f5f5;
+      --muted: #a1a1aa;
+      --user-bubble: #b4690e;
+      --accent: #eab308;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(0.94); box-shadow: 0 0 45px rgba(234, 179, 8, 0.35), 0 0 90px rgba(180, 105, 14, 0.2); }
+      50% { transform: scale(1.07); box-shadow: 0 0 75px rgba(234, 179, 8, 0.58), 0 0 130px rgba(180, 105, 14, 0.35); }
+    }
+    .voice-orb {
+      width: 156px;
+      height: 156px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 28%, #fef08a 0%, #eab308 38%, #b4690e 76%, #451a03 100%);
+      animation: orbPulse 2.1s ease-in-out infinite;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-anim { animation: fadeSlide 0.2s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-black text-[#f5f5f5] antialiased">
+  <!-- ÉCRAN D'AUTHENTIFICATION -->
+  <div id="authScreen" class="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-[#121212] border border-white/12 rounded-3xl p-6 shadow-2xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#eab308]">HIGH SOCIETY</div>
+          <h1 class="text-2xl font-bold tracking-tight mt-0.5">CELENA AI</h1>
+        </div>
+        <span class="px-3 py-1 rounded-full text-[11px] font-medium bg-white/10 text-zinc-200 border border-white/15">
+          Session UI Demo
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 bg-[#1c1c1e] p-1 rounded-2xl border border-white/10 text-xs font-medium">
+        <button id="tabLogin" type="button" class="py-2 rounded-xl bg-[#eab308] text-black font-semibold">Connexion</button>
+        <button id="tabRegister" type="button" class="py-2 rounded-xl text-zinc-300 hover:text-white">Inscription</button>
+        <button id="tabReset" type="button" class="py-2 rounded-xl text-zinc-300 hover:text-white">Oublié</button>
+      </div>
+
+      <form id="loginForm" class="flex flex-col gap-3">
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Adresse e-mail</label>
+          <input id="loginEmail" type="email" required placeholder="nom@domaine.com" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Mot de passe</label>
+          <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        </div>
+        <button type="submit" class="mt-1 w-full py-3 rounded-full bg-[#eab308] text-black font-semibold text-sm active:scale-[0.99] transition-transform">
+          Se connecter
+        </button>
+      </form>
+
+      <form id="registerForm" class="hidden flex-col gap-3">
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Nom complet</label>
+          <input id="regName" type="text" required placeholder="Alex Moreau" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Adresse e-mail</label>
+          <input id="regEmail" type="email" required placeholder="alex@exemple.com" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Mot de passe</label>
+          <input id="regPassword" type="password" required minlength="6" placeholder="Min. 6 caractères" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Confirmation du mot de passe</label>
+          <input id="regConfirm" type="password" required placeholder="Répéter le mot de passe" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        </div>
+        <button type="submit" class="mt-1 w-full py-3 rounded-full bg-[#eab308] text-black font-semibold text-sm active:scale-[0.99] transition-transform">
+          Créer un compte & vérifier l'e-mail
+        </button>
+      </form>
+
+      <form id="resetForm" class="hidden flex-col gap-3">
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          Saisis ton adresse e-mail pour recevoir un lien de réinitialisation (simulé en local).
+        </p>
+        <input id="resetEmail" type="email" required placeholder="nom@domaine.com" class="w-full px-4 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-sm outline-none focus:border-[#eab308]" />
+        <button type="submit" class="w-full py-3 rounded-full bg-[#262629] border border-white/15 text-white font-semibold text-sm hover:bg-white/15">
+          Envoyer le lien de récupération
+        </button>
+      </form>
+
+      <button id="googleLoginBtn" type="button" class="w-full py-2.5 rounded-full bg-[#1c1c1e] border border-white/15 text-sm font-medium flex items-center justify-center gap-2.5 hover:bg-[#262629] transition-colors">
+        <span class="w-5 h-5 rounded-full bg-white text-black font-bold text-xs flex items-center justify-center">G</span>
+        <span>Continuer avec Google (simulé)</span>
+      </button>
+
+      <div id="authFeedback" class="text-xs text-center text-amber-300 min-h-[18px]"></div>
+    </div>
+  </div>
+
+  <!-- APPLICATION PRINCIPALE -->
+  <div id="appShell" class="relative h-[100dvh] w-full max-w-[540px] mx-auto bg-black flex flex-col overflow-hidden">
+    <header class="sticky top-0 z-20 flex items-center justify-between px-3.5 py-3 bg-gradient-to-b from-black via-black/90 to-transparent shrink-0">
+      <div class="flex items-center gap-2.5">
+        <button id="openDrawerBtn" type="button" aria-label="Menu" class="h-[42px] w-[42px] rounded-full bg-[#1c1c1e] border border-white/12 flex items-center justify-center active:scale-95 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 9h14M5 15h10" />
+          </svg>
+        </button>
+        <div class="flex flex-col leading-tight">
+          <div class="flex items-center gap-1.5">
+            <span class="text-sm font-semibold tracking-tight">CELENA AI</span>
+            <span id="roleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-[#eab308] border border-amber-400/30">FREE</span>
+          </div>
+          <span id="viewSubtitle" class="text-[11px] text-zinc-400">HIGH SOCIETY · Chat</span>
+        </div>
+      </div>
+
+      <div class="h-[42px] rounded-full bg-[#1c1c1e] border border-white/12 flex items-center px-1 gap-0.5">
+        <button id="newChatTopBtn" type="button" title="Nouveau chat" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" />
+          </svg>
+        </button>
+        <button id="switchToPremiumBtn" type="button" title="Premium & Autopilot" class="w-9 h-9 rounded-full flex items-center justify-center text-[#eab308] hover:bg-white/10 active:scale-95">
+          ★
+        </button>
+      </div>
+    </header>
+
+    <main id="viewChat" class="flex-1 overflow-y-auto px-4 pt-2 pb-36 flex flex-col gap-6 scroll-smooth"></main>
+
+    <section id="viewMemory" class="hidden flex-1 overflow-y-auto px-4 pt-2 pb-10 flex-col gap-4">
+      <div class="bg-[#121212] border border-white/12 rounded-2xl p-4">
+        <h2 class="text-base font-semibold">Mémoire persistante de Celena</h2>
+        <p class="text-xs text-zinc-400 mt-1">
+          Isolée par compte utilisateur. Les mots de passe, clés API, codes secrets et cartes bancaires sont bloqués automatiquement.
+        </p>
+        <form id="memoryForm" class="mt-3 flex flex-col gap-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="memCategory" class="px-3 py-2 rounded-xl bg-[#1c1c1e] border border-white/12 text-xs outline-none">
+              <option value="preference">Préférence</option>
+              <option value="project">Projet</option>
+              <option value="profile">Profil</option>
+              <option value="fact">Fait</option>
+            </select>
+            <input id="memKey" type="text" required placeholder="Clé (ex. Langue)" class="px-3 py-2 rounded-xl bg-[#1c1c1e] border border-white/12 text-xs outline-none" />
+          </div>
+          <input id="memValue" type="text" required placeholder="Valeur à mémoriser..." class="px-3 py-2 rounded-xl bg-[#1c1c1e] border border-white/12 text-xs outline-none" />
+          <button type="submit" class="py-2.5 rounded-full bg-[#eab308] text-black text-xs font-semibold">Enregistrer le souvenir</button>
+        </form>
+        <div id="memoryError" class="text-xs text-red-400 mt-2 min-h-[16px]"></div>
+      </div>
+      <div id="memoryList" class="flex flex-col gap-2.5"></div>
+    </section>
+
+    <section id="viewLibrary" class="hidden flex-1 overflow-y-auto px-4 pt-2 pb-10 flex-col gap-3">
+      <div class="bg-[#121212] border border-white/12 rounded-2xl p-4">
+        <h2 class="text-base font-semibold">Bibliothèque de fichiers & images</h2>
+        <p class="text-xs text-zinc-400 mt-1">Fichiers joints dans tes conversations locales.</p>
+      </div>
+      <div id="libraryList" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <section id="viewPremium" class="hidden flex-1 overflow-y-auto px-4 pt-2 pb-10 flex-col gap-4">
+      <div class="bg-[#121212] border border-[#eab308]/40 rounded-3xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-widest text-[#eab308]">CELENA PREMIUM</span>
+          <span class="text-xl font-bold text-white">15 $ <span class="text-xs font-normal text-zinc-300">USD / mois</span></span>
+        </div>
+        <p class="text-xs text-zinc-300 mt-2 leading-relaxed">
+          Intelligence avancée, Mémoire intelligente, Executive et Autopilot avec validation humaine avant exécution.
+        </p>
+        <div class="mt-4 flex gap-2">
+          <button id="togglePlanBtn" type="button" class="flex-1 py-2.5 rounded-full bg-[#eab308] text-black text-xs font-bold">
+            Activer / Gérer Premium (UI)
+          </button>
+          <button id="backToChatFromPremBtn" type="button" class="px-4 py-2.5 rounded-full bg-[#1c1c1e] border border-white/15 text-xs font-medium">
+            Chat
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="bg-[#121212] border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-[#eab308]">INTELLIGENCE</div>
+          <p class="text-[11px] text-zinc-400 mt-1">Raisonnement profond, code, captures et PDF.</p>
+        </div>
+        <div class="bg-[#121212] border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-[#eab308]">MEMORY</div>
+          <p class="text-[11px] text-zinc-400 mt-1">Souvenirs persistants isolés par utilisateur.</p>
+        </div>
+        <div class="bg-[#121212] border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-[#eab308]">EXECUTIVE</div>
+          <p class="text-[11px] text-zinc-400 mt-1">Plans de travail, documents et suivi d'objectifs.</p>
+        </div>
+        <div class="bg-[#121212] border border-white/10 rounded-2xl p-3.5">
+          <div class="text-xs font-semibold text-[#eab308]">AUTOPILOT</div>
+          <p class="text-[11px] text-zinc-400 mt-1">Exécution multi-étapes avec approbation.</p>
+        </div>
+      </div>
+
+      <div class="bg-[#121212] border border-white/12 rounded-2xl p-4 flex flex-col gap-3">
+        <h3 class="text-sm font-semibold">CELENA AUTOPILOT</h3>
+        <form id="autopilotForm" class="flex gap-2">
+          <input id="autopilotGoal" type="text" placeholder="Ex. Lancer une startup tech..." class="flex-1 px-3.5 py-2 rounded-xl bg-[#1c1c1e] border border-white/12 text-xs outline-none" />
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#eab308] text-black text-xs font-semibold">Planifier</button>
+        </form>
+        <div id="autopilotSteps" class="flex flex-col gap-2"></div>
+      </div>
+    </section>
+
+    <section id="viewSettings" class="hidden flex-1 overflow-y-auto px-4 pt-2 pb-10 flex-col gap-4">
+      <div class="bg-[#121212] border border-white/12 rounded-2xl p-4 flex flex-col gap-3">
+        <h2 class="text-base font-semibold">Personnalisation & API</h2>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Style de réponse</label>
+          <select id="personaSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-xs outline-none">
+            <option value="concis">Direct et concis</option>
+            <option value="executif">Exécutif HIGH SOCIETY</option>
+            <option value="technique">Technique & détaillé</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-zinc-300 mb-1">Clé API Gemini (optionnel, locale)</label>
+          <input id="apiKeyInput" type="password" placeholder="AIza..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#1c1c1e] border border-white/12 text-xs outline-none" />
+        </div>
+        <button id="saveSettingsBtn" type="button" class="py-2.5 rounded-full bg-[#eab308] text-black text-xs font-semibold">Enregistrer les paramètres</button>
+      </div>
+    </section>
+
+    <section id="viewOwner" class="hidden flex-1 overflow-y-auto px-4 pt-2 pb-10 flex-col gap-4">
+      <div class="bg-[#121212] border border-[#eab308]/40 rounded-2xl p-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-[#eab308]">Tableau de bord OWNER</h2>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">UI Démo</span>
+        </div>
+        <p class="text-xs text-zinc-400 mt-1">
+          En production, l'accès OWNER et la vérification de <code class="text-zinc-200">OWNER_EMAIL</code> doivent être strictement validés côté serveur.
+        </p>
+        <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+          <div class="bg-[#1c1c1e] rounded-xl p-2.5">
+            <div id="statUsers" class="text-lg font-bold">1</div>
+            <div class="text-[10px] text-zinc-400">Comptes</div>
+          </div>
+          <div class="bg-[#1c1c1e] rounded-xl p-2.5">
+            <div id="statChats" class="text-lg font-bold">1</div>
+            <div class="text-[10px] text-zinc-400">Chats</div>
+          </div>
+          <div class="bg-[#1c1c1e] rounded-xl p-2.5">
+            <div id="statMemories" class="text-lg font-bold">0</div>
+            <div class="text-[10px] text-zinc-400">Mémoires</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="composerWrap" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[540px] px-3.5 pb-4 pt-6 bg-gradient-to-t from-black via-black/95 to-transparent z-15">
+      <div id="attachmentStrip" class="hidden items-center gap-3 mb-2 px-3 py-2 rounded-2xl bg-[#1c1c1e] border border-white/12">
+        <img id="attachPreviewImg" alt="Aperçu" class="hidden w-11 h-11 rounded-xl object-cover shrink-0" />
+        <div id="attachFileBadge" class="hidden w-11 h-11 rounded-xl bg-[#262629] items-center justify-center text-lg shrink-0">📎</div>
+        <div class="flex-1 min-w-0">
+          <div id="attachName" class="text-xs font-medium truncate">fichier</div>
+          <div id="attachSize" class="text-[11px] text-zinc-400">0 Ko</div>
+        </div>
+        <button id="removeAttachBtn" type="button" aria-label="Retirer" class="w-7 h-7 rounded-full bg-[#262629] text-xs">✕</button>
+      </div>
+
+      <form id="composerForm" class="flex items-center gap-1.5 bg-[#1c1c1e] border border-white/12 rounded-full pl-2 pr-1.5 py-1.5 shadow-xl">
+        <button id="attachBtn" type="button" aria-label="Ajouter" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95 shrink-0 text-lg">+</button>
+        <input id="fileInput" type="file" accept="image/*,.pdf,.txt,.md,.json,.csv" capture="environment" class="hidden" />
+        <input id="promptInput" type="text" placeholder="Répondre à Celena.ai" autocomplete="off" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] placeholder-zinc-400 px-1.5" />
+        <button id="micBtn" type="button" aria-label="Dictée" class="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10 active:scale-95 shrink-0">🎙</button>
+        <button id="actionBtn" type="button" aria-label="Mode vocal" class="h-[38px] min-w-[38px] px-2.5 rounded-full bg-[#eab308] text-black font-bold text-sm flex items-center justify-center active:scale-95 shrink-0">❚❚</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DRAWER LATÉRAL -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-black/65 z-40 opacity-0 pointer-events-none transition-opacity"></div>
+  <aside id="drawer" class="fixed top-0 left-0 bottom-0 w-[86vw] max-w-[360px] bg-[#121212] border-r border-white/12 z-50 -translate-x-full transition-transform duration-200 flex flex-col p-3.5">
+    <div class="flex items-center justify-between mb-3">
+      <div>
+        <div class="text-lg font-semibold leading-none">CELENA AI</div>
+        <div id="sessionEmail" class="text-[11px] text-zinc-400 mt-1 truncate max-w-[210px]">—</div>
+      </div>
+      <button id="toggleSearchBtn" type="button" aria-label="Rechercher" class="w-10 h-10 rounded-full bg-[#1c1c1e] border border-white/12 flex items-center justify-center">🔍</button>
+    </div>
+
+    <div id="searchBox" class="hidden mb-2.5">
+      <input id="searchInput" type="search" placeholder="Rechercher dans les chats..." class="w-full px-3.5 py-2 rounded-full bg-[#1c1c1e] border border-white/12 text-xs outline-none" />
+    </div>
+
+    <div class="flex-1 overflow-y-auto flex flex-col gap-0.5 pr-1">
+      <button data-nav="chat" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[#1c1c1e] text-left">💬 <span>Nouveau / Chat</span></button>
+      <button data-nav="memory" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[#1c1c1e] text-left">🧠 <span>Mémoire de Celena</span></button>
+      <button data-nav="library" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[#1c1c1e] text-left">🗂 <span>Bibliothèque</span></button>
+      <button data-nav="premium" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[#1c1c1e] text-left text-[#eab308]">★ <span>Premium (15 $) & Autopilot</span></button>
+      <button data-nav="settings" class="nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[#1c1c1e] text-left">⚙ <span>Personnalisation & Paramètres</span></button>
+      <button id="ownerNavBtn" data-nav="owner" class="nav-btn hidden items-center gap-3 px-3 py-2.5 rounded-xl text-sm hover:bg-[#1c1c1e] text-left text-amber-300">👑 <span>Admin OWNER</span></button>
+
+      <div class="text-[11px] font-semibold text-zinc-400 px-3 pt-4 pb-1">Éléments épinglés</div>
+      <div id="pinnedList" class="flex flex-col gap-0.5"></div>
+
+      <div class="text-[11px] font-semibold text-zinc-400 px-3 pt-4 pb-1">Historique des conversations</div>
+      <div id="chatsList" class="flex flex-col gap-0.5"></div>
+    </div>
+
+    <div class="pt-3 mt-2 border-t border-white/12 flex items-center gap-2">
+      <button id="drawerNewChatBtn" type="button" class="flex-1 h-10 rounded-full bg-[#eab308] text-black text-xs font-bold">✎ Chat</button>
+      <button id="logoutBtn" type="button" class="px-3 h-10 rounded-full bg-[#1c1c1e] border border-white/12 text-xs text-zinc-200 hover:bg-red-500/20">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- OVERLAY MODE VOCAL -->
+  <section id="voiceOverlay" class="fixed inset-0 z-[80] bg-black hidden flex-col items-center justify-between px-6 py-10">
+    <div id="voiceStatus" class="text-sm text-zinc-400">CELENA AI · Mode vocal</div>
+    <div class="flex flex-col items-center gap-7">
+      <div class="voice-orb"></div>
+      <p id="voiceTranscript" class="text-center text-lg max-w-sm min-h-[56px]">Appuie sur le micro pour parler.</p>
+    </div>
+    <div class="flex items-center gap-5">
+      <button id="voiceMicBtn" type="button" class="w-16 h-16 rounded-full bg-[#1c1c1e] border border-white/15 text-xl">🎙</button>
+      <button id="voiceCloseBtn" type="button" class="w-16 h-16 rounded-full bg-red-600 text-white text-xl">✕</button>
+    </div>
+  </section>
+
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-[#1c1c1e] border border-white/15 text-xs opacity-0 pointer-events-none transition-opacity z-[95]"></div>
+
+  <script>
+    const AUTH_KEY = "celena_hs_session_v1";
+    const USERS_KEY = "celena_hs_users_v1";
+    const API_KEY_STORAGE = "celena_hs_gemini_key_v1";
+    const DEMO_OWNER_EMAIL = "owner@highsociety.local";
+
+    const SECRET_PATTERNS = [
+      /\b(password|mot de passe|mdp|pwd)\s*[:=]\s*\S+/i,
+      /\bAIza[0-9A-Za-z\-_]{20,}\b/,
+      /\bsk-[0-9A-Za-z\-_]{16,}\b/,
+      /\b(?:\d[ -]*?){13,16}\b/,
+      /\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b/
+    ];
+
+    function hasSecret(text) {
+      return SECRET_PATTERNS.some(rx => rx.test(text || ""));
+    }
+
+    function readJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+      catch { return fallback; }
+    }
+    function writeJson(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+    }
+
+    function userDataKey(userId) { return `celena_hs_data_${userId}`; }
+
+    function defaultUserData(email) {
+      return {
+        plan: "FREE",
+        persona: "executif",
+        activeChatId: "chat-1",
+        chats: [
+          {
+            id: "chat-1",
+            title: "Bienvenue HIGH SOCIETY",
+            pinned: true,
+            messages: [
+              { role: "user", text: "Salut Celena" },
+              { role: "ai", text: `Bienvenue ${email}. Je suis CELENA AI — BY HIGH SOCIETY. Comment puis-je t'assister ?` }
+            ]
+          }
+        ],
+        memories: [
+          { id: "m1", category: "profile", key: "Marque", value: "HIGH SOCIETY" }
+        ],
+        autopilot: [
+          { id: "s1", title: "Définir la proposition de valeur", status: "done", requiresApproval: false },
+          { id: "s2", title: "Préparer le budget initial & pitch", status: "pending_approval", requiresApproval: true },
+          { id: "s3", title: "Publier la landing page v1", status: "pending_approval", requiresApproval: true }
+        ]
+      };
+    }
+
+    let session = readJson(AUTH_KEY, null);
+    let userData = null;
+    let pendingAttachment = null;
+    let currentView = "chat";
+
+    const authScreen = document.getElementById("authScreen");
+    const authFeedback = document.getElementById("authFeedback");
+
+    function setAuthTab(tab) {
+      ["login", "register", "reset"].forEach(t => {
+        document.getElementById(t + "Form").classList.toggle("hidden", t !== tab);
+        document.getElementById(t + "Form").classList.toggle("flex", t === tab);
+        const btn = document.getElementById("tab" + t[0].toUpperCase() + t.slice(1));
+        btn.className = t === tab
+          ? "py-2 rounded-xl bg-[#eab308] text-black font-semibold"
+          : "py-2 rounded-xl text-zinc-300 hover:text-white";
+      });
+      authFeedback.textContent = "";
+    }
+
+    document.getElementById("tabLogin").onclick = () => setAuthTab("login");
+    document.getElementById("tabRegister").onclick = () => setAuthTab("register");
+    document.getElementById("tabReset").onclick = () => setAuthTab("reset");
+
+    function completeLogin(email, name, provider = "email") {
+      const normalized = email.trim().toLowerCase();
+      const users = readJson(USERS_KEY, {});
+      if (!users[normalized]) {
+        users[normalized] = { id: "u_" + btoa(normalized).replace(/=/g, ""), email: normalized, name: name || normalized.split("@")[0] };
+        writeJson(USERS_KEY, users);
+      }
+      const role = normalized === DEMO_OWNER_EMAIL ? "OWNER" : "USER";
+      session = { id: users[normalized].id, email: normalized, name: users[normalized].name, role, provider };
+      writeJson(AUTH_KEY, session);
+      userData = readJson(userDataKey(session.id), null) || defaultUserData(normalized);
+      writeJson(userDataKey(session.id), userData);
+      bootApp();
+    }
+
+    document.getElementById("loginForm").onsubmit = e => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      if (!email || pass.length < 4) {
+        authFeedback.textContent = "Identifiants invalides.";
+        return;
+      }
+      completeLogin(email, email.split("@")[0], "email");
+    };
+
+    document.getElementById("registerForm").onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const p1 = document.getElementById("regPassword").value;
+      const p2 = document.getElementById("regConfirm").value;
+      if (p1 !== p2) {
+        authFeedback.textContent = "Les mots de passe ne correspondent pas.";
+        return;
+      }
+      completeLogin(email, name, "register");
+    };
+
+    document.getElementById("resetForm").onsubmit = e => {
+      e.preventDefault();
+      const email = document.getElementById("resetEmail").value.trim();
+      authFeedback.textContent = `Lien de récupération envoyé à ${email} (simulé).`;
+    };
+
+    document.getElementById("googleLoginBtn").onclick = () => {
+      completeLogin("membre.google@highsociety.local", "Membre Google", "google");
+    };
+
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.removeItem(AUTH_KEY);
+      session = null;
+      toggleDrawer(false);
+      authScreen.classList.remove("hidden");
+    };
+
+    function saveUserData() {
+      if (!session) return;
+      writeJson(userDataKey(session.id), userData);
+    }
+
+    function getActiveChat() {
+      return userData.chats.find(c => c.id === userData.activeChatId) || userData.chats[0];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0");
+      setTimeout(() => t.classList.add("opacity-0"), 1700);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
+    }
+
+    function setView(view) {
+      currentView = view;
+      const map = {
+        chat: ["viewChat", "HIGH SOCIETY · Chat", true],
+        memory: ["viewMemory", "Mémoire persistante", false],
+        library: ["viewLibrary", "Bibliothèque", false],
+        premium: ["viewPremium", "Premium 15$ & Autopilot", false],
+        settings: ["viewSettings", "Personnalisation & API", false],
+        owner: ["viewOwner", "Administration OWNER", false]
+      };
+      Object.entries(map).forEach(([k, [elId, sub, showComp]]) => {
+        const el = document.getElementById(elId);
+        el.classList.toggle("hidden", k !== view);
+        if (k === view) {
+          document.getElementById("viewSubtitle").textContent = sub;
+          document.getElementById("composerWrap").classList.toggle("hidden", !showComp);
+        }
+      });
+      if (view === "memory") renderMemories();
+      if (view === "library") renderLibrary();
+      if (view === "premium") renderAutopilot();
+      if (view === "owner") renderOwnerStats();
+      toggleDrawer(false);
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => setView(btn.dataset.nav);
+    });
+    document.getElementById("switchToPremiumBtn").onclick = () => setView("premium");
+    document.getElementById("backToChatFromPremBtn").onclick = () => setView("chat");
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+      drawer.classList.toggle("-translate-x-full", !open);
+      backdrop.classList.toggle("opacity-0", !open);
+      backdrop.classList.toggle("pointer-events-none", !open);
+    }
+
+    document.getElementById("openDrawerBtn").onclick = () => toggleDrawer(true);
+    document.getElementById("drawerBackdrop").onclick = () => toggleDrawer(false);
+
+    function renderBadges() {
+      const isOwner = session.role === "OWNER";
+      const badge = document.getElementById("roleBadge");
+      badge.textContent = isOwner ? "OWNER" : userData.plan;
+      document.getElementById("ownerNavBtn").classList.toggle("hidden", !isOwner);
+      document.getElementById("ownerNavBtn").classList.toggle("flex", isOwner);
+      document.getElementById("sessionEmail").textContent = `${session.email} (${session.role})`;
+    }
+
+    function renderChat() {
+      const container = document.getElementById("viewChat");
+      const chat = getActiveChat();
+      container.innerHTML = "";
+      chat.messages.forEach(m => {
+        if (m.role === "user") {
+          const wrap = document.createElement("div");
+          wrap.className = "flex flex-col items-end gap-2 msg-anim";
+          if (m.attachment?.isImage && m.attachment.dataUrl) {
+            const img = document.createElement("img");
+            img.src = m.attachment.dataUrl;
+            img.alt = m.attachment.name;
+            img.className = "max-w-[230px] rounded-2xl border border-white/12 object-cover";
+            wrap.appendChild(img);
+          } else if (m.attachment) {
+            const badge = document.createElement("div");
+            badge.className = "px-3 py-1.5 rounded-xl bg-[#121b2e] border border-white/12 text-xs text-zinc-300";
+            badge.textContent = `📎 ${m.attachment.name}`;
+            wrap.appendChild(badge);
+          }
+          if (m.text) {
+            const b = document.createElement("div");
+            b.className = "bg-[#b4690e] text-white px-4 py-2.5 rounded-full max-w-[82%] text-[15px] font-medium";
+            b.textContent = m.text;
+            wrap.appendChild(b);
+          }
+          container.appendChild(wrap);
+        } else {
+          const box = document.createElement("div");
+          box.className = "flex flex-col gap-2 max-w-[96%] msg-anim";
+          box.innerHTML = `
+            <div class="text-[15.5px] leading-relaxed whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+            <div class="flex items-center gap-3 text-xs text-zinc-400">
+              <button type="button" class="copy-btn hover:text-white">⧉ Copier</button>
+              <button type="button" class="speak-btn hover:text-white">🔊 Lire</button>
+            </div>
+          `;
+          box.querySelector(".copy-btn").onclick = () => {
+            const ta = document.createElement("textarea");
+            ta.value = m.text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("Copié");
+          };
+          box.querySelector(".speak-btn").onclick = () => {
+            if (!("speechSynthesis" in window)) return showToast("Audio indisponible");
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(m.text);
+            u.lang = "fr-FR";
+            speechSynthesis.speak(u);
+          };
+          container.appendChild(box);
+        }
+      });
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function renderDrawerLists(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const pinnedEl = document.getElementById("pinnedList");
+      const chatsEl = document.getElementById("chatsList");
+      pinnedEl.innerHTML = "";
+      chatsEl.innerHTML = "";
+
+      userData.chats
+        .filter(c => !q || c.title.toLowerCase().includes(q))
+        .forEach(c => {
+          const row = document.createElement("div");
+          row.className = `flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl text-xs ${c.id === userData.activeChatId ? "bg-[#19253e] text-white" : "text-zinc-300 hover:bg-[#121b2e]"}`;
+          const openBtn = document.createElement("button");
+          openBtn.type = "button";
+          openBtn.className = "flex-1 text-left truncate";
+          openBtn.textContent = `${c.pinned ? "📌 " : ""}${c.title}`;
+          openBtn.onclick = () => {
+            userData.activeChatId = c.id;
+            saveUserData();
+            renderChat();
+            renderDrawerLists(document.getElementById("searchInput").value);
+            setView("chat");
+          };
+
+          const renameBtn = document.createElement("button");
+          renameBtn.type = "button";
+          renameBtn.title = "Renommer";
+          renameBtn.className = "px-1.5 py-0.5 hover:text-[#eab308]";
+          renameBtn.textContent = "✎";
+          renameBtn.onclick = () => {
+            const next = prompt("Nouveau titre :", c.title);
+            if (next && next.trim()) {
+              c.title = next.trim().slice(0, 40);
+              saveUserData();
+              renderDrawerLists(document.getElementById("searchInput").value);
+            }
+          };
+
+          const pinBtn = document.createElement("button");
+          pinBtn.type = "button";
+          pinBtn.title = "Épingler";
+          pinBtn.className = "px-1.5 py-0.5 hover:text-[#eab308]";
+          pinBtn.textContent = "★";
+          pinBtn.onclick = () => {
+            c.pinned = !c.pinned;
+            saveUserData();
+            renderDrawerLists(document.getElementById("searchInput").value);
+          };
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.title = "Supprimer";
+          delBtn.className = "px-1.5 py-0.5 hover:text-red-400";
+          delBtn.textContent = "✕";
+          delBtn.onclick = () => {
+            if (userData.chats.length <= 1) return showToast("Au moins 1 chat requis");
+            userData.chats = userData.chats.filter(x => x.id !== c.id);
+            if (userData.activeChatId === c.id) userData.activeChatId = userData.chats[0].id;
+            saveUserData();
+            renderChat();
+            renderDrawerLists(document.getElementById("searchInput").value);
+          };
+
+          row.append(openBtn, renameBtn, pinBtn, delBtn);
+          (c.pinned ? pinnedEl : chatsEl).appendChild(row);
+        });
+    }
+
+    function createNewChat() {
+      const id = "chat-" + Date.now();
+      userData.chats.unshift({
+        id,
+        title: "Nouvelle discussion",
+        pinned: false,
+        messages: [{ role: "ai", text: "Nouvelle session ouverte. Quel est ton objectif ?" }]
+      });
+      userData.activeChatId = id;
+      saveUserData();
+      renderChat();
+      renderDrawerLists();
+      setView("chat");
+    }
+
+    document.getElementById("newChatTopBtn").onclick = createNewChat;
+    document.getElementById("drawerNewChatBtn").onclick = createNewChat;
+    document.getElementById("toggleSearchBtn").onclick = () => {
+      const box = document.getElementById("searchBox");
+      box.classList.toggle("hidden");
+      if (!box.classList.contains("hidden")) document.getElementById("searchInput").focus();
+    };
+    document.getElementById("searchInput").oninput = e => renderDrawerLists(e.target.value);
+
+    function renderMemories() {
+      const list = document.getElementById("memoryList");
+      list.innerHTML = "";
+      if (!userData.memories.length) {
+        list.innerHTML = `<div class="text-xs text-zinc-400 text-center py-6">Aucun souvenir enregistré.</div>`;
+        return;
+      }
+      userData.memories.forEach(m => {
+        const card = document.createElement("div");
+        card.className = "bg-[#09101f] border border-white/10 rounded-2xl p-3.5 flex items-start justify-between gap-3";
+        card.innerHTML = `
+          <div>
+            <div class="text-[10px] uppercase font-bold text-[#eab308]">${escapeHtml(m.category)} · ${escapeHtml(m.key)}</div>
+            <div class="text-xs text-zinc-100 mt-1">${escapeHtml(m.value)}</div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" class="edit-m px-2 py-1 rounded-lg bg-[#121b2e] text-[11px]">Modifier</button>
+            <button type="button" class="del-m px-2 py-1 rounded-lg bg-red-500/20 text-red-300 text-[11px]">Suppr.</button>
+          </div>
+        `;
+        card.querySelector(".edit-m").onclick = () => {
+          const next = prompt("Modifier le souvenir :", m.value);
+          if (!next) return;
+          if (hasSecret(next)) return showToast("Secret bloqué");
+          m.value = next.trim();
+          saveUserData();
+          renderMemories();
+        };
+        card.querySelector(".del-m").onclick = () => {
+          userData.memories = userData.memories.filter(x => x.id !== m.id);
+          saveUserData();
+          renderMemories();
+        };
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById("memoryForm").onsubmit = e => {
+      e.preventDefault();
+      const category = document.getElementById("memCategory").value;
+      const key = document.getElementById("memKey").value.trim();
+      const value = document.getElementById("memValue").value.trim();
+      const errEl = document.getElementById("memoryError");
+      if (hasSecret(`${key} ${value}`)) {
+        errEl.textContent = "Refusé : mots de passe, clés API, codes ou données bancaires interdits.";
+        return;
+      }
+      errEl.textContent = "";
+      userData.memories.unshift({ id: "m_" + Date.now(), category, key, value });
+      saveUserData();
+      e.target.reset();
+      renderMemories();
+      showToast("Souvenir enregistré");
+    };
+
+    function renderLibrary() {
+      const list = document.getElementById("libraryList");
+      const files = [];
+      userData.chats.forEach(c => c.messages.forEach(m => {
+        if (m.attachment) files.push(m.attachment);
+      }));
+      list.innerHTML = files.length ? "" : `<div class="col-span-2 text-xs text-zinc-400 text-center py-8">Aucun fichier joint pour l'instant.</div>`;
+      files.forEach(f => {
+        const div = document.createElement("div");
+        div.className = "bg-[#09101f] border border-white/10 rounded-2xl p-2.5 flex flex-col gap-2";
+        if (f.isImage && f.dataUrl) {
+          div.innerHTML = `<img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" class="w-full h-28 object-cover rounded-xl" /><div class="text-[11px] truncate">${escapeHtml(f.name)}</div>`;
+        } else {
+          div.innerHTML = `<div class="h-28 rounded-xl bg-[#121b2e] flex items-center justify-center text-2xl">📄</div><div class="text-[11px] truncate">${escapeHtml(f.name)}</div>`;
+        }
+        list.appendChild(div);
+      });
+    }
+
+    document.getElementById("togglePlanBtn").onclick = () => {
+      userData.plan = userData.plan === "PREMIUM" ? "FREE" : "PREMIUM";
+      saveUserData();
+      renderBadges();
+      showToast(`Forfait UI : ${userData.plan}`);
+    };
+
+    function renderAutopilot() {
+      const box = document.getElementById("autopilotSteps");
+      box.innerHTML = "";
+      userData.autopilot.forEach(step => {
+        const row = document.createElement("div");
+        row.className = "bg-[#121b2e] border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2 text-xs";
+        const statusLabel = step.status === "done" ? "Terminé" : "En attente d'approbation";
+        row.innerHTML = `
+          <div>
+            <div class="font-medium">${escapeHtml(step.title)}</div>
+            <div class="text-[10px] text-zinc-400 mt-0.5">${statusLabel}</div>
+          </div>
+          ${step.status !== "done" ? `<button type="button" class="approve-btn px-3 py-1.5 rounded-full bg-[#eab308] text-black font-semibold text-[11px]">Approuver</button>` : `<span class="text-emerald-400 font-semibold">✓</span>`}
+        `;
+        const btn = row.querySelector(".approve-btn");
+        if (btn) {
+          btn.onclick = () => {
+            step.status = "done";
+            saveUserData();
+            renderAutopilot();
+            showToast("Étape approuvée");
+          };
+        }
+        box.appendChild(row);
+      });
+    }
+
+    document.getElementById("autopilotForm").onsubmit = e => {
+      e.preventDefault();
+      const goal = document.getElementById("autopilotGoal").value.trim();
+      if (!goal) return;
+      userData.autopilot.unshift(
+        { id: "s_" + Date.now() + "a", title: `Cadrage : ${goal}`, status: "pending_approval", requiresApproval: true },
+        { id: "s_" + Date.now() + "b", title: `Plan d'exécution & livrables : ${goal}`, status: "pending_approval", requiresApproval: true }
+      );
+      document.getElementById("autopilotGoal").value = "";
+      saveUserData();
+      renderAutopilot();
+      showToast("Plan Autopilot généré");
+    };
+
+    function renderOwnerStats() {
+      const users = readJson(USERS_KEY, {});
+      document.getElementById("statUsers").textContent = String(Object.keys(users).length || 1);
+      document.getElementById("statChats").textContent = String(userData.chats.length);
+      document.getElementById("statMemories").textContent = String(userData.memories.length);
+    }
+
+    document.getElementById("saveSettingsBtn").onclick = () => {
+      userData.persona = document.getElementById("personaSelect").value;
+      localStorage.setItem(API_KEY_STORAGE, document.getElementById("apiKeyInput").value.trim());
+      saveUserData();
+      showToast("Paramètres enregistrés");
+    };
+
+    const promptInput = document.getElementById("promptInput");
+    const actionBtn = document.getElementById("actionBtn");
+    const fileInput = document.getElementById("fileInput");
+
+    function syncActionBtn() {
+      const has = Boolean(promptInput.value.trim() || pendingAttachment);
+      actionBtn.textContent = has ? "➤" : "❚❚";
+    }
+    promptInput.oninput = syncActionBtn;
+
+    function clearAttachment() {
+      pendingAttachment = null;
+      fileInput.value = "";
+      document.getElementById("attachmentStrip").classList.add("hidden");
+      document.getElementById("attachmentStrip").classList.remove("flex");
+      syncActionBtn();
+    }
+
+    document.getElementById("attachBtn").onclick = () => fileInput.click();
+    document.getElementById("removeAttachBtn").onclick = clearAttachment;
+
+    fileInput.onchange = () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (file.size > 6 * 1024 * 1024) return showToast("Fichier trop volumineux (max 6 Mo)");
+      const isImage = file.type.startsWith("image/");
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingAttachment = { name: file.name, type: file.type, size: file.size, isImage, dataUrl: reader.result };
+        document.getElementById("attachName").textContent = file.name;
+        document.getElementById("attachSize").textContent = `${Math.max(1, Math.round(file.size / 1024))} Ko`;
+        const img = document.getElementById("attachPreviewImg");
+        const badge = document.getElementById("attachFileBadge");
+        if (isImage) {
+          img.src = reader.result;
+          img.classList.remove("hidden");
+          badge.classList.add("hidden");
+          badge.classList.remove("flex");
+        } else {
+          img.classList.add("hidden");
+          badge.classList.remove("hidden");
+          badge.classList.add("flex");
+        }
+        const strip = document.getElementById("attachmentStrip");
+        strip.classList.remove("hidden");
+        strip.classList.add("flex");
+        syncActionBtn();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    async function generateReply(prompt, attachment) {
+      const apiKey = (localStorage.getItem(API_KEY_STORAGE) || "").trim();
+      const memContext = userData.memories.map(m => `- [${m.category}] ${m.key}: ${m.value}`).join("\n");
+      const systemPrompt = `Tu es CELENA AI — BY HIGH SOCIETY. Style: ${userData.persona}. Mémoire utilisateur:\n${memContext || "Aucune"}`;
+
+      if (!apiKey) {
+        if (attachment) {
+          return `Aperçu reçu : ${attachment.name}${prompt ? ` — « ${prompt} »` : ""}.\nMode démo local actif. Ajoute une clé API Gemini dans Personnalisation & API pour l'analyse multimodale réelle.`;
+        }
+        return `Reçu : « ${prompt} ».\nMode démo local (${userData.persona}). Mémoires actives : ${userData.memories.length}.`;
+      }
+
+      const parts = [{ text: `${systemPrompt}\n\nUtilisateur: ${prompt || "Analyse ce fichier."}` }];
+      if (attachment?.isImage && attachment.dataUrl) {
+        parts.push({ inlineData: { mimeType: attachment.type || "image/jpeg", data: attachment.dataUrl.split(",")[1] } });
+      }
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`,
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ contents: [{ parts }] }) }
+      );
+      if (!res.ok) throw new Error("API error");
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || "Aucune réponse reçue.";
+    }
+
+    async function sendChat() {
+      const text = promptInput.value.trim();
+      if (!text && !pendingAttachment) return;
+      const chat = getActiveChat();
+      if (chat.messages.length <= 1) chat.title = (text || pendingAttachment.name).slice(0, 32);
+      const snap = pendingAttachment ? { ...pendingAttachment } : null;
+      chat.messages.push({ role: "user", text, attachment: snap });
+      promptInput.value = "";
+      clearAttachment();
+      saveUserData();
+      renderChat();
+      renderDrawerLists();
+
+      const idx = chat.messages.push({ role: "ai", text: "Réflexion..." }) - 1;
+      renderChat();
+      try {
+        chat.messages[idx].text = await generateReply(text, snap);
+      } catch {
+        chat.messages[idx].text = "Erreur API Gemini. Vérifie la clé dans Personnalisation & API.";
+      }
+      saveUserData();
+      renderChat();
+    }
+
+    document.getElementById("composerForm").onsubmit = e => { e.preventDefault(); sendChat(); };
+    actionBtn.onclick = () => {
+      if (promptInput.value.trim() || pendingAttachment) sendChat();
+      else openVoice();
+    };
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    document.getElementById("micBtn").onclick = () => {
+      if (!SpeechRec) return showToast("Dictée indisponible");
+      const rec = new SpeechRec();
+      rec.lang = "fr-FR";
+      rec.onresult = e => { promptInput.value = e.results[0][0].transcript; syncActionBtn(); };
+      rec.start();
+    };
+
+    const voiceOverlay = document.getElementById("voiceOverlay");
+    function openVoice() {
+      voiceOverlay.classList.remove("hidden");
+      voiceOverlay.classList.add("flex");
+      document.getElementById("voiceStatus").textContent = "CELENA AI · En écoute";
+    }
+    document.getElementById("voiceCloseBtn").onclick = () => {
+      voiceOverlay.classList.add("hidden");
+      voiceOverlay.classList.remove("flex");
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+    };
+    document.getElementById("voiceMicBtn").onclick = () => {
+      if (!SpeechRec) {
+        document.getElementById("voiceTranscript").textContent = "Micro indisponible ici : mode démo actif.";
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "fr-FR";
+      document.getElementById("voiceStatus").textContent = "Parle maintenant...";
+      rec.onresult = async e => {
+        const heard = e.results[0][0].transcript;
+        document.getElementById("voiceTranscript").textContent = heard;
+        const reply = await generateReply(heard, null);
+        document.getElementById("voiceTranscript").textContent = reply;
+        if ("speechSynthesis" in window) {
+          const u = new SpeechSynthesisUtterance(reply);
+          u.lang = "fr-FR";
+          speechSynthesis.speak(u);
+        }
+        document.getElementById("voiceStatus").textContent = "CELENA AI · Prêt";
+      };
+      rec.start();
+    };
+
+    function bootApp() {
+      authScreen.classList.add("hidden");
+      document.getElementById("personaSelect").value = userData.persona || "executif";
+      document.getElementById("apiKeyInput").value = localStorage.getItem(API_KEY_STORAGE) || "";
+      renderBadges();
+      renderChat();
+      renderDrawerLists();
+      setView("chat");
+      syncActionBtn();
+    }
+
+    if (session) {
+      userData = readJson(userDataKey(session.id), null) || defaultUserData(session.email);
+      bootApp();
+    } else {
+      session = {
+        id: "u_guest_preview",
+        email: "invite@highsociety.local",
+        name: "Invité",
+        role: "USER",
+        provider: "guest"
+      };
+      userData = readJson(userDataKey(session.id), null) || defaultUserData(session.email);
+      bootApp();
+    }
+  </script>
+</body>
+</html>
+```

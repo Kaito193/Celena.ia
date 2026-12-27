@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">Celena AI</string>
+    <string name="brand_high_society">HIGH SOCIETY</string>
+    <string name="brand_celena">CELENA AI</string>
+    <string name="brand_subtitle">BY HIGH SOCIETY</string>
+    <string name="auth_headline">L\'intelligence exécutive, réinventée.</string>
+    <string name="auth_subheadline">Chat multimodal Gemini, mémoire persistante isolée par compte, mode vocal et planification Autopilot.</string>
+    <string name="auth_google_cta">Continuer avec Google</string>
+    <string name="auth_privacy_note">Données synchronisées et isolées de manière sécurisée avec votre compte Google.</string>
+    <string name="auth_cancelled">Connexion annulée. Sélectionnez un compte pour continuer.</string>
+    <string name="auth_missing_config">Configuration Google Sign-In introuvable.</string>
+    <string name="auth_error_generic">Impossible de se connecter avec Google.</string>
+
+    <string name="cd_open_menu">Ouvrir le menu</string>
+    <string name="cd_new_chat">Nouvelle conversation</string>
+    <string name="cd_premium">Premium et Autopilot</string>
+    <string name="cd_search">Rechercher dans les conversations</string>
+    <string name="cd_attach">Joindre une image ou un fichier</string>
+    <string name="cd_remove_attach">Retirer la pièce jointe</string>
+    <string name="cd_dictate">Dicter un message</string>
+    <string name="cd_send">Envoyer</string>
+    <string name="cd_voice_mode">Ouvrir le mode vocal</string>
+    <string name="cd_close_voice">Fermer le mode vocal</string>
+    <string name="cd_copy">Copier la réponse</string>
+    <string name="cd_speak">Lire la réponse à voix haute</string>
+    <string name="cd_pin">Épingler la conversation</string>
+    <string name="cd_rename">Renommer la conversation</string>
+    <string name="cd_delete">Supprimer</string>
+    <string name="cd_edit">Modifier</string>
+    <string name="cd_hero_art">Orbe doré lumineux de Celena AI</string>
+
+    <string name="nav_chat">Chat</string>
+    <string name="nav_memory">Mémoire de Celena</string>
+    <string name="nav_library">Bibliothèque</string>
+    <string name="nav_premium">Premium &amp; Autopilot</string>
+    <string name="nav_settings">Personnalisation</string>
+    <string name="nav_pinned">Éléments épinglés</string>
+    <string name="nav_history">Historique</string>
+    <string name="nav_logout">Déconnexion</string>
+    <string name="search_chats_hint">Rechercher dans les chats…</string>
+
+    <string name="subtitle_chat">HIGH SOCIETY · Chat</string>
+    <string name="subtitle_memory">Mémoire persistante</string>
+    <string name="subtitle_library">Bibliothèque de fichiers</string>
+    <string name="subtitle_premium">Premium 15$ &amp; Autopilot</string>
+    <string name="subtitle_settings">Personnalisation &amp; Compte</string>
+
+    <string name="composer_placeholder">Répondre à Celena.ai</string>
+    <string name="chat_copy">Copier</string>
+    <string name="chat_copied">Copié</string>
+    <string name="chat_listen">Lire</string>
+    <string name="chat_stop_listen">Arrêter</string>
+    <string name="chat_thinking">Réflexion…</string>
+    <string name="chat_empty_title">Quel est votre objectif ?</string>
+    <string name="chat_empty_subtitle">Posez une question, joignez une image ou un document PDF, ou lancez le mode vocal.</string>
+    <string name="chat_min_one">Au moins une conversation est requise.</string>
+    <string name="attach_photo">Photo</string>
+    <string name="attach_document">Document</string>
+    <string name="attach_too_large">Fichier trop volumineux (max 15 Mo).</string>
+
+    <string name="memory_title">Mémoire persistante</string>
+    <string name="memory_desc">Isolée par compte utilisateur. Les mots de passe, clés API, codes secrets et cartes bancaires sont bloqués automatiquement.</string>
+    <string name="memory_key_hint">Clé (ex. Langue)</string>
+    <string name="memory_value_hint">Valeur à mémoriser…</string>
+    <string name="memory_save">Enregistrer le souvenir</string>
+    <string name="memory_secret_blocked">Refusé : mots de passe, clés API, codes ou données bancaires interdits.</string>
+    <string name="memory_empty">Aucun souvenir enregistré.</string>
+    <string name="memory_saved">Souvenir enregistré</string>
+
+    <string name="library_title">Bibliothèque</string>
+    <string name="library_desc">Images et documents joints dans vos conversations.</string>
+    <string name="library_empty">Aucun fichier joint pour l\'instant.</string>
+
+    <string name="premium_label">CELENA PREMIUM</string>
+    <string name="premium_price">15 $</string>
+    <string name="premium_unit">USD / mois</string>
+    <string name="premium_desc">Intelligence avancée, Mémoire intelligente, Executive et Autopilot avec validation humaine avant exécution.</string>
+    <string name="premium_back_chat">Retour au Chat</string>
+    <string name="premium_billing_note">La facturation Google Play est requise pour activer un abonnement payant en production. Toutes les fonctionnalités Gemini et Autopilot ci-dessous sont actives dans votre session.</string>
+
+    <string name="autopilot_title">CELENA AUTOPILOT</string>
+    <string name="autopilot_desc">Décrivez un objectif : Gemini génère un plan multi-étapes soumis à votre approbation humaine.</string>
+    <string name="autopilot_hint">Ex. Lancer une marque tech…</string>
+    <string name="autopilot_plan">Planifier</string>
+    <string name="autopilot_planning">Planification…</string>
+    <string name="autopilot_approve">Approuver</string>
+    <string name="autopilot_pending">En attente d\'approbation</string>
+    <string name="autopilot_done">Approuvé</string>
+    <string name="autopilot_empty">Aucun plan Autopilot actif. Saisissez un objectif ci-dessus.</string>
+
+    <string name="settings_title">Personnalisation &amp; Compte</string>
+    <string name="settings_persona_label">Style de réponse de Celena</string>
+    <string name="settings_name_label">Nom affiché</string>
+    <string name="settings_save">Enregistrer</string>
+    <string name="settings_saved">Paramètres enregistrés</string>
+    <string name="settings_ai_info_title">Propulsé par Firebase AI Logic</string>
+    <string name="settings_ai_info_desc">Aucune clé API manuelle n\'est requise. Les appels Gemini sont protégés par Firebase App Check.</string>
+    <string name="settings_stats_title">Activité du compte</string>
+
+    <string name="voice_title">CELENA AI · Mode vocal</string>
+    <string name="voice_idle">Appuyez sur le micro pour parler.</string>
+    <string name="voice_listening">Écoute en cours…</string>
+    <string name="voice_thinking">Réflexion…</string>
+    <string name="voice_speaking">Réponse vocale…</string>
+    <string name="voice_permission_denied">Autorisation micro requise pour le mode vocal.</string>
+    <string name="voice_unavailable">Reconnaissance vocale indisponible sur cet appareil.</string>
+
+    <string name="action_cancel">Annuler</string>
+    <string name="action_save">Valider</string>
+    <string name="action_delete">Supprimer</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="dialog_rename_title">Renommer la conversation</string>
+    <string name="dialog_edit_memory_title">Modifier le souvenir</string>
+    <string name="dialog_delete_chat_title">Supprimer la conversation ?</string>
+    <string name="dialog_delete_chat_msg">Cette action supprimera définitivement le fil et ses messages.</string>
+</resources>
